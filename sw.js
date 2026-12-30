@@ -1,6 +1,6 @@
-const version='planora-web-bda277e154e0'
+const version='planora-web-220bbe32f570'
 const files=['./','./index.html','./app.js','./styles.css','./minimal.css','./workspace.css','./manifest.webmanifest',...['logo.svg','180.png','192.png','512.png','1024.png','lake.png','latin.woff2','cyrillic.woff2'].map(n=>'./assets/'+n)]
-files.push('./calendar.css')
+files.push('./verify.html','./verify.js','./calendar.css')
 files.push('./mobile.css','./assets/pair.png')
 files.push('./hub.css')
 files.push('./goals.css')
@@ -8,7 +8,7 @@ files.push('./journal.css')
 files.push('./study.css')
 files.push('./focus.css')
 files.push('./assets/puter.js','./sync.css')
-self.addEventListener('install',event=>event.waitUntil(caches.open(version).then(c=>c.addAll(files))))
+self.addEventListener('install',event=>event.waitUntil(caches.open(version).then(c=>c.addAll(files.map(f=>new Request(f,{cache:'reload'}))))))
 self.addEventListener('message',event=>{
  if(event.data!=='check-offline'||!event.ports[0])return
  event.waitUntil((async()=>{
