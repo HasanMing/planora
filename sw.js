@@ -1,6 +1,7 @@
-const version='planora-web-d7583add2bfe'
+const version='planora-web-6955499b3c57'
 const files=['./','./index.html','./app.js','./styles.css','./minimal.css','./workspace.css','./manifest.webmanifest',...['logo.svg','180.png','192.png','512.png','1024.png','lake.png','latin.woff2','cyrillic.woff2'].map(n=>'./assets/'+n)]
 files.push('./calendar.css')
+files.push('./study.css')
 files.push('./focus.css')
 files.push('./assets/puter.js','./sync.css')
 self.addEventListener('install',event=>event.waitUntil(caches.open(version).then(c=>c.addAll(files))))
