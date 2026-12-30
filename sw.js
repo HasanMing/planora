@@ -1,12 +1,22 @@
-const version='planora-web-eac7258f540d'
+const version='planora-web-e8111ab9d1b1'
 const files=['./','./index.html','./app.js','./styles.css','./minimal.css','./workspace.css','./manifest.webmanifest',...['logo.svg','180.png','192.png','512.png','1024.png','lake.png','latin.woff2','cyrillic.woff2'].map(n=>'./assets/'+n)]
 files.push('./calendar.css')
+files.push('./hub.css')
 files.push('./goals.css')
 files.push('./journal.css')
 files.push('./study.css')
 files.push('./focus.css')
 files.push('./assets/puter.js','./sync.css')
 self.addEventListener('install',event=>event.waitUntil(caches.open(version).then(c=>c.addAll(files))))
+self.addEventListener('message',event=>{
+ if(event.data!=='check-offline'||!event.ports[0])return
+ event.waitUntil((async()=>{
+  const cache=await caches.open(version)
+  const cached=new Set((await cache.keys()).map(r=>r.url))
+  const missing=files.filter(f=>!cached.has(new URL(f,self.registration.scope).href))
+  event.ports[0].postMessage({total:files.length,missing:missing.length})
+ })())
+})
 self.addEventListener('notificationclick',event=>{
  event.notification.close()
  event.waitUntil((async()=>{
