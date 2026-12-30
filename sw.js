@@ -1,6 +1,16 @@
-const version='planora-web-9274ba9e1bd1'
+const version='planora-web-06850b889f2f'
 const files=['./','./index.html','./app.js','./styles.css','./minimal.css','./workspace.css','./manifest.webmanifest',...['logo.svg','180.png','192.png','512.png','1024.png','lake.png','latin.woff2','cyrillic.woff2'].map(n=>'./assets/'+n)]
+files.push('./calendar.css')
 self.addEventListener('install',event=>event.waitUntil(caches.open(version).then(c=>c.addAll(files))))
+self.addEventListener('notificationclick',event=>{
+ event.notification.close()
+ event.waitUntil((async()=>{
+  const list=await self.clients.matchAll({type:'window',includeUncontrolled:true})
+  const target=list.find(c=>c.url.startsWith(self.registration.scope))
+  if(target){await target.focus();target.postMessage({type:'reminders'})}
+  else await self.clients.openWindow(self.registration.scope+'?reminders=1')
+ })())
+})
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const name of await caches.keys())if(name.startsWith('planora-')&&name!==version)await caches.delete(name)
  await self.clients.claim()
