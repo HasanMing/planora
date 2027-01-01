@@ -1,7 +1,8 @@
-const version='planora-web-23ea0b7b405f'
+const version='planora-web-a27eef9d1ccb'
 const files=['./','./index.html','./app.js','./styles.css','./minimal.css','./workspace.css','./manifest.webmanifest',...['logo.svg','180.png','192.png','512.png','1024.png','lake.png','latin.woff2','cyrillic.woff2'].map(n=>'./assets/'+n)]
 files.push('./studio.css','./assets/math.js','./week.css','./daily.css','./board.css','./assets/supabase.js','./calendar.css')
 files.push('./mobile.css','./assets/pair.png')
+files.push('./assets/ural.svg','./inside.css','./assets/pdf.js','./assets/pdf.worker.js','./assets/unzip.js',)
 files.push('./hub.css')
 files.push('./goals.css')
 files.push('./journal.css')
